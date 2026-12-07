@@ -1,0 +1,238 @@
+\normalsize\FloatBarrier
+\section*{S18. Descriptive class- and geography-level response localization}
+\subsection*{S18.1 Sources, complete coverage and arithmetic checks}
+This is post-hoc descriptive localization of the completed K4 Feature--SSR+Feature comparison, not prospective mechanism validation. All four folds, three seeds (S0=20260821, S1=2026, S2=3407), five classes and 29 held-out groups are included. F01/F04 are illustrative positive/negative contrasts selected after the aggregate outcomes were known; no class, seed or group is excluded. The analysis protocol was recorded before this localization, not before the underlying model outcomes.
+
+The sources are the frozen canonical results, \path{tables/test_metrics.json}, \path{test_per_group_metrics.csv} and \path{test_confusion_matrix.csv}, bound to the V2 subset/configuration/checkpoint identities. All 24 direct-arm records retain global and per-group $5\times5$ confusion matrices. The retained evaluator encodes ground-truth rows and prediction columns in class order background/building/woodland/water/road (IDs 0--4); ignore index is 255. All evaluated pixels are accounted for, with no ignored pixels in these retained Test counts. No model, imagery or mask was reopened for inference.
+
+Test membership is reconstructed from the frozen geographic-fold manifest and retained runner's role assignment, not from the upstream initial-split metadata. The source patch inventory has 10,098 unique IDs. Test patch counts are 2,448/2,430/2,754/2,466, across 8/7/7/7 groups. Their class supports agree exactly with frozen fold counts and between paired methods; per-group confusion matrices sum exactly to the global matrix. Individual per-sample execution traces are not retained: manifest reconstruction and aggregate support agreement corroborate membership but do not authenticate every executed sample independently.
+
+For every class, $\mathrm{IoU}=\mathrm{TP}/(\mathrm{TP}+\mathrm{FP}+\mathrm{FN})$, with zero-union IoU fixed at zero. Overall retains all five classes and Foreground all four non-background classes. For each of the twelve fold--seed pairs, the five class components $\Delta\mathrm{IoU}_c/5$ sum to the canonical Overall difference; the four foreground differences average to its canonical Foreground difference. The equal-group mean of group effects reproduces canonical Macro-geography. All identities pass an effect tolerance of $10^{-8}$ pp, and each metric agrees with its retained scalar within $10^{-10}$ on the fractional scale.
+
+These class components are arithmetic, not causal contributions or pixel-frequency weights. Pooled Overall is reconstructed from pooled class confusion counts; group mIoU changes do not add up to it. Macro-geography weights groups equally regardless of patch count. Three paired seeds are nested run replicates, not independent geographic or pixel observations. Sample SD uses ddof $=1$; no new bootstrap, significance test, predictor, selection or model evaluation is introduced.
+
+\subsection*{S18.2 Complete class-level response}
+The complete class-effect heatmap is shown in Main Figure~\ref{main-fig:class-localization}. The tables below retain all fold--class means, paired SDs, arithmetic components, Test support and complete seed records.
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llrrrrr@{}}
+\caption{All 20 fold--class means, paired SDs and exact Overall arithmetic components displayed to two decimals. SSR denotes SSR+Feature; each row has three valid paired records. Positive counts use the unrounded seed effects.}\\
+\toprule Fold & Class & Feature (\%) & SSR (\%) & $\Delta$ (pp) & $\Delta/5$ (pp) & Positive\\\midrule\endfirsthead
+\toprule Fold & Class & Feature (\%) & SSR (\%) & $\Delta$ (pp) & $\Delta/5$ (pp) & Positive\\\midrule\endhead
+F01 & Background & 84.61 & 86.46 & $+1.85\pm2.08$ & +0.37 & 3/3\\
+F01 & Building & 68.45 & 68.68 & $+0.23\pm1.88$ & +0.05 & 1/3\\
+F01 & Woodland & 83.98 & 86.24 & $+2.26\pm3.96$ & +0.45 & 2/3\\
+F01 & Water & 39.34 & 53.51 & $+14.17\pm3.72$ & +2.83 & 3/3\\
+F01 & Road & 42.88 & 46.69 & $+3.82\pm3.23$ & +0.76 & 3/3\\
+F02 & Background & 88.44 & 88.31 & $-0.14\pm1.02$ & -0.03 & 2/3\\
+F02 & Building & 71.62 & 71.20 & $-0.42\pm0.85$ & -0.08 & 1/3\\
+F02 & Woodland & 84.99 & 84.43 & $-0.56\pm2.11$ & -0.11 & 2/3\\
+F02 & Water & 65.13 & 66.51 & $+1.38\pm0.81$ & +0.28 & 3/3\\
+F02 & Road & 44.54 & 41.84 & $-2.70\pm2.48$ & -0.54 & 1/3\\
+F03 & Background & 86.16 & 85.47 & $-0.69\pm3.55$ & -0.14 & 2/3\\
+F03 & Building & 72.69 & 72.03 & $-0.66\pm3.99$ & -0.13 & 2/3\\
+F03 & Woodland & 80.29 & 79.55 & $-0.74\pm3.95$ & -0.15 & 2/3\\
+F03 & Water & 86.25 & 83.96 & $-2.29\pm1.84$ & -0.46 & 0/3\\
+F03 & Road & 50.37 & 49.77 & $-0.60\pm1.58$ & -0.12 & 1/3\\
+F04 & Background & 89.53 & 88.92 & $-0.61\pm0.71$ & -0.12 & 0/3\\
+F04 & Building & 65.61 & 61.54 & $-4.07\pm2.89$ & -0.81 & 0/3\\
+F04 & Woodland & 86.58 & 86.16 & $-0.43\pm1.90$ & -0.09 & 2/3\\
+F04 & Water & 81.72 & 71.50 & $-10.22\pm11.09$ & -2.04 & 0/3\\
+F04 & Road & 49.94 & 44.24 & $-5.69\pm3.28$ & -1.14 & 0/3\\
+\bottomrule\end{longtable}\endgroup
+\clearpage
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llrrrr@{}}
+\caption{Test support and minimum union across the three seeds, not sums over repeat evaluations of the same pixels. All global classes have nonzero union. TP/FP/FN and each seed-specific union are retained in the machine-readable count table.}\\
+\toprule Fold & Class & True pixels & Share (\%) & Feature union & SSR union\\\midrule\endfirsthead
+\toprule Fold & Class & True pixels & Share (\%) & Feature union & SSR union\\\midrule\endhead
+F01 & Background & 380,260,005 & 59.26 & 416,854,146 & 406,401,037\\
+F01 & Building & 4,505,108 & 0.70 & 5,327,700 & 5,324,225\\
+F01 & Woodland & 206,194,179 & 32.13 & 218,568,833 & 225,870,448\\
+F01 & Water & 41,684,529 & 6.50 & 42,935,500 & 42,850,291\\
+F01 & Road & 9,084,691 & 1.42 & 10,367,471 & 10,442,822\\
+F02 & Background & 378,147,871 & 59.36 & 408,605,857 & 405,468,835\\
+F02 & Building & 4,645,337 & 0.73 & 5,218,898 & 5,299,085\\
+F02 & Woodland & 208,097,992 & 32.67 & 220,204,412 & 221,349,139\\
+F02 & Water & 36,306,885 & 5.70 & 38,720,858 & 37,949,729\\
+F02 & Road & 9,811,835 & 1.54 & 11,063,251 & 11,046,670\\
+F03 & Background & 430,400,765 & 59.62 & 453,511,530 & 451,842,835\\
+F03 & Building & 7,024,294 & 0.97 & 7,975,166 & 7,803,855\\
+F03 & Woodland & 232,108,769 & 32.15 & 255,845,663 & 257,839,913\\
+F03 & Water & 42,298,724 & 5.86 & 44,004,801 & 43,186,436\\
+F03 & Road & 10,112,024 & 1.40 & 11,984,921 & 11,814,068\\
+F04 & Background & 382,596,412 & 59.18 & 405,592,237 & 403,858,760\\
+F04 & Building & 4,956,139 & 0.77 & 5,690,424 & 5,430,582\\
+F04 & Woodland & 211,488,376 & 32.72 & 222,142,692 & 220,389,488\\
+F04 & Water & 35,903,703 & 5.55 & 40,818,441 & 43,861,025\\
+F04 & Road & 11,502,474 & 1.78 & 12,848,325 & 12,637,715\\
+\bottomrule\end{longtable}\endgroup\begin{landscape}
+\subsection*{S18.3 Every held-out group and seed variability}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{s18_group_effects_12.pdf}
+\caption{All 29 held-out groups and 87 paired seed effects, SSR+Feature minus Feature group mIoU (pp). Parentheses show Test patch counts; S0/S1/S2 are the same three seeds throughout. The common zero-centered scale includes every seed effect, with an additional equal-seed mean column. Group mIoU retains all five classes even where a ground-truth class is absent. These are group responses, not additive explanations of pooled Overall.}
+\label{fig:s18-groups}\end{figure}
+\clearpage
+\begin{figure}[H]\ContinuedFloat\centering
+\includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{s18_group_effects_34.pdf}
+\caption{All held-out group responses, continued: F03 and F04. The same frozen seed effects, support counts, mean column and common zero-centered color scale are retained; no group or negative effect is omitted.}
+\end{figure}
+\end{landscape}
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llrrrrrr@{}}
+\caption{Every held-out group: means and paired sample SD over three valid records. GT classes counts ground-truth classes with nonzero support, not an alternative metric denominator; predicted union may be nonzero when true support is zero. Full per-class union/TP/FP/FN records accompany the CSVs.}\\
+\toprule Fold & Group & Patches & Feature (\%) & SSR (\%) & $\Delta$ (pp) & Positive & GT classes\\\midrule\endfirsthead
+\toprule Fold & Group & Patches & Feature (\%) & SSR (\%) & $\Delta$ (pp) & Positive & GT classes\\\midrule\endhead
+F01 & G009 & 306 & 53.59 & 59.08 & $+5.49\pm1.98$ & 3/3 & 5\\
+F01 & G010 & 306 & 59.41 & 61.28 & $+1.86\pm3.91$ & 2/3 & 5\\
+F01 & G017 & 306 & 56.23 & 57.85 & $+1.62\pm2.54$ & 2/3 & 5\\
+F01 & G019 & 306 & 57.90 & 57.14 & $-0.76\pm7.54$ & 1/3 & 5\\
+F01 & G022 & 306 & 52.15 & 57.37 & $+5.22\pm4.43$ & 3/3 & 5\\
+F01 & G024 & 306 & 58.57 & 59.77 & $+1.20\pm2.86$ & 2/3 & 5\\
+F01 & G026 & 306 & 71.93 & 72.11 & $+0.18\pm2.24$ & 2/3 & 5\\
+F01 & G029 & 306 & 76.34 & 79.73 & $+3.39\pm4.53$ & 2/3 & 5\\
+F02 & G002 & 306 & 61.19 & 55.55 & $-5.64\pm1.66$ & 0/3 & 5\\
+F02 & G004 & 612 & 69.05 & 67.99 & $-1.06\pm2.55$ & 2/3 & 5\\
+F02 & G007 & 306 & 62.52 & 65.42 & $+2.90\pm1.84$ & 3/3 & 5\\
+F02 & G012 & 306 & 73.40 & 71.57 & $-1.82\pm0.96$ & 0/3 & 5\\
+F02 & G015 & 306 & 73.67 & 73.74 & $+0.07\pm1.27$ & 1/3 & 5\\
+F02 & G023 & 306 & 53.11 & 54.16 & $+1.05\pm0.30$ & 3/3 & 4\\
+F02 & G028 & 288 & 62.70 & 63.70 & $+1.00\pm2.24$ & 2/3 & 5\\
+F03 & G003 & 306 & 68.59 & 67.89 & $-0.69\pm1.95$ & 1/3 & 5\\
+F03 & G005 & 306 & 72.43 & 71.86 & $-0.57\pm2.95$ & 2/3 & 5\\
+F03 & G014 & 306 & 52.02 & 51.75 & $-0.26\pm11.69$ & 2/3 & 5\\
+F03 & G018 & 306 & 70.58 & 70.06 & $-0.52\pm4.85$ & 2/3 & 5\\
+F03 & G020 & 306 & 69.41 & 67.49 & $-1.92\pm3.71$ & 1/3 & 5\\
+F03 & G021 & 918 & 68.90 & 67.86 & $-1.04\pm6.22$ & 2/3 & 5\\
+F03 & G025 & 306 & 62.41 & 68.20 & $+5.79\pm3.96$ & 3/3 & 5\\
+F04 & G001 & 612 & 69.29 & 62.23 & $-7.06\pm6.39$ & 0/3 & 5\\
+F04 & G006 & 306 & 70.06 & 72.11 & $+2.05\pm4.44$ & 2/3 & 5\\
+F04 & G008 & 306 & 79.02 & 76.46 & $-2.57\pm5.64$ & 2/3 & 5\\
+F04 & G011 & 306 & 61.42 & 61.25 & $-0.17\pm3.53$ & 2/3 & 5\\
+F04 & G013 & 306 & 79.33 & 74.58 & $-4.75\pm6.27$ & 0/3 & 5\\
+F04 & G016 & 324 & 56.69 & 53.91 & $-2.78\pm2.48$ & 0/3 & 5\\
+F04 & G027 & 306 & 62.83 & 58.95 & $-3.88\pm1.78$ & 0/3 & 5\\
+\bottomrule\end{longtable}\endgroup
+\subsection*{S18.4 Illustrative signs, support and interpretation}
+F01 has positive mean effects for every class, but they are not uniformly positive across seeds: water and road improve in all three, woodland in two, and building in one. Water changes by +14.17 pp (paired SD 3.72), providing +2.83 pp of the +4.46-pp Overall mean through the arithmetic identity. Background's +1.85 pp is smaller than the +5.12-pp Foreground change. Seven of eight group means are positive; G019 is negative ($-0.76$ pp, SD 7.54) despite positive pooled Overall and Macro-geography.
+
+F04 has negative means for every class. Water, road, building and background are negative in all three seeds; woodland is positive in two but has a negative mean. Water's $-10.22$ pp (SD 11.09) supplies $-2.04$ pp of the $-4.20$-pp Overall mean. Road and building supply $-1.14$ and $-0.81$ pp. Background's $-0.61$ pp is smaller than the $-5.10$-pp Foreground change. Six of seven group means are negative; G006 is positive (+2.05 pp, SD 4.44), while G001 has the largest negative mean ($-7.06$ pp, SD 6.39). These local directions are not universal regional properties. Worst-group differences compare minima that may belong to different groups, not an effect on a fixed region.
+
+The intermediate folds prevent a two-case narrative. F02's water effect is positive in every seed while its pooled Overall mean is negative; four of seven group means are positive, yet Macro-geography is negative. F03 has negative mean effects for all five classes but positive Macro-geography: six groups have negative means and G025 is positive (+5.79 pp). This does not contradict the metrics: global class confusion counts and equal-group averages are different aggregations. G014 in F03 illustrates large seed variability (SD 11.69 pp), not an independently established unstable geography.
+
+Building accounts for only 0.70--0.97\% of global Test pixels, and road for 1.40--1.78\%; water accounts for 5.55--6.50\%. Pixel counts are support, not independent replicates, and their scale does not remove spatial dependence or validate a mechanism. The fixed equal-class metric can assign appreciable arithmetic components to classes with modest pixel shares. A ground-truth-absent class in a local group remains in the five-class metric; predictions determine whether its union is zero. S14 retains a separate present-class sensitivity, not a replacement for these frozen definitions.
+
+Directly observed class/group differences and exact metric decomposition strengthen descriptive localization. They do not establish quota-driven class learning failure, a feature-diversity trade-off, unmeasured domain shift, natural unsuitability of a geography for balancing, or a rule forecasting benefit. Those remain possible untested explanations. Known Test-informed progression and the retrospective direct-comparator chronology are not repaired by post-hoc detail.
+
+\clearpage
+\subsection*{S18.5 Complete seed records and provenance package}
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}lrrrrrr@{}}
+\caption{All 60 class IoU paired effects (pp). Each row contains the five effects for one fold--seed pair; no seed or class is omitted.}\\
+\toprule Fold & Seed & Background & Building & Woodland & Water & Road\\\midrule\endfirsthead
+\toprule Fold & Seed & Background & Building & Woodland & Water & Road\\\midrule\endhead
+F01 & 20260821 & +1.07 & -0.24 & -0.09 & +14.12 & +0.96\\
+F01 & 2026 & +4.21 & +2.30 & +6.82 & +17.91 & +7.32\\
+F01 & 3407 & +0.26 & -1.37 & +0.04 & +10.48 & +3.17\\
+F02 & 20260821 & +0.80 & +0.56 & +1.19 & +1.71 & +0.14\\
+F02 & 2026 & +0.02 & -0.88 & +0.03 & +0.46 & -3.77\\
+F02 & 3407 & -1.23 & -0.94 & -2.90 & +1.98 & -4.47\\
+F03 & 20260821 & -4.79 & -5.20 & -5.29 & -4.21 & -2.37\\
+F03 & 2026 & +1.31 & +2.30 & +1.26 & -0.55 & +0.66\\
+F03 & 3407 & +1.40 & +0.92 & +1.81 & -2.13 & -0.09\\
+F04 & 20260821 & -1.41 & -7.41 & -2.59 & -22.97 & -6.05\\
+F04 & 2026 & -0.33 & -2.56 & +0.36 & -2.74 & -8.78\\
+F04 & 3407 & -0.07 & -2.25 & +0.95 & -4.95 & -2.25\\
+\bottomrule\end{longtable}\endgroup\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llrrrrr@{}}
+\caption{All 87 group-level paired records. These unweighted group scores reproduce Macro-geography when averaged within a seed, not pooled Overall.}\\
+\toprule Fold & Group & Seed & Patches & Feature (\%) & SSR (\%) & $\Delta$ (pp)\\\midrule\endfirsthead
+\toprule Fold & Group & Seed & Patches & Feature (\%) & SSR (\%) & $\Delta$ (pp)\\\midrule\endhead
+F01 & G009 & 20260821 & 306 & 54.54 & 59.04 & +4.50\\
+F01 & G010 & 20260821 & 306 & 59.41 & 60.51 & +1.10\\
+F01 & G017 & 20260821 & 306 & 57.27 & 58.03 & +0.76\\
+F01 & G019 & 20260821 & 306 & 54.18 & 62.06 & +7.88\\
+F01 & G022 & 20260821 & 306 & 54.83 & 59.16 & +4.33\\
+F01 & G024 & 20260821 & 306 & 61.22 & 60.20 & -1.01\\
+F01 & G026 & 20260821 & 306 & 70.80 & 71.38 & +0.58\\
+F01 & G029 & 20260821 & 306 & 77.64 & 79.83 & +2.19\\
+F01 & G009 & 2026 & 306 & 50.72 & 58.49 & +7.77\\
+F01 & G010 & 2026 & 306 & 55.80 & 61.90 & +6.10\\
+F01 & G017 & 2026 & 306 & 53.70 & 58.18 & +4.48\\
+F01 & G019 & 2026 & 306 & 58.39 & 54.25 & -4.14\\
+F01 & G022 & 2026 & 306 & 48.49 & 58.52 & +10.03\\
+F01 & G024 & 2026 & 306 & 55.34 & 59.77 & +4.43\\
+F01 & G026 & 2026 & 306 & 71.16 & 73.34 & +2.19\\
+F01 & G029 & 2026 & 306 & 72.10 & 80.50 & +8.40\\
+F01 & G009 & 3407 & 306 & 55.51 & 59.71 & +4.19\\
+F01 & G010 & 3407 & 306 & 63.03 & 61.43 & -1.61\\
+F01 & G017 & 3407 & 306 & 57.72 & 57.35 & -0.37\\
+F01 & G019 & 3407 & 306 & 61.14 & 55.12 & -6.02\\
+F01 & G022 & 3407 & 306 & 53.13 & 54.44 & +1.31\\
+F01 & G024 & 3407 & 306 & 59.16 & 59.33 & +0.17\\
+F01 & G026 & 3407 & 306 & 73.83 & 71.59 & -2.23\\
+F01 & G029 & 3407 & 306 & 79.29 & 78.88 & -0.41\\
+F02 & G002 & 20260821 & 306 & 61.30 & 56.82 & -4.48\\
+F02 & G004 & 20260821 & 612 & 68.92 & 69.11 & +0.19\\
+F02 & G007 & 20260821 & 306 & 61.93 & 66.63 & +4.70\\
+F02 & G012 & 20260821 & 306 & 73.30 & 72.18 & -1.12\\
+F02 & G015 & 20260821 & 306 & 73.27 & 74.76 & +1.50\\
+F02 & G023 & 20260821 & 306 & 54.90 & 56.02 & +1.12\\
+F02 & G028 & 20260821 & 288 & 63.29 & 64.56 & +1.27\\
+F02 & G002 & 2026 & 306 & 62.28 & 54.75 & -7.54\\
+F02 & G004 & 2026 & 612 & 68.05 & 68.67 & +0.61\\
+F02 & G007 & 2026 & 306 & 62.48 & 65.46 & +2.98\\
+F02 & G012 & 2026 & 306 & 74.36 & 71.45 & -2.91\\
+F02 & G015 & 2026 & 306 & 73.58 & 73.27 & -0.31\\
+F02 & G023 & 2026 & 306 & 51.48 & 52.79 & +1.31\\
+F02 & G028 & 2026 & 288 & 61.64 & 64.74 & +3.10\\
+F02 & G002 & 3407 & 306 & 59.97 & 55.07 & -4.90\\
+F02 & G004 & 3407 & 612 & 70.17 & 66.18 & -3.99\\
+F02 & G007 & 3407 & 306 & 63.15 & 64.17 & +1.02\\
+F02 & G012 & 3407 & 306 & 72.54 & 71.10 & -1.44\\
+F02 & G015 & 3407 & 306 & 74.16 & 73.19 & -0.96\\
+F02 & G023 & 3407 & 306 & 52.94 & 53.67 & +0.73\\
+F02 & G028 & 3407 & 288 & 63.16 & 61.80 & -1.36\\
+F03 & G003 & 20260821 & 306 & 68.59 & 69.53 & +0.94\\
+F03 & G005 & 20260821 & 306 & 73.57 & 69.63 & -3.94\\
+F03 & G014 & 20260821 & 306 & 55.40 & 41.82 & -13.58\\
+F03 & G018 & 20260821 & 306 & 73.12 & 67.25 & -5.87\\
+F03 & G020 & 20260821 & 306 & 68.44 & 64.72 & -3.71\\
+F03 & G021 & 20260821 & 918 & 71.71 & 63.60 & -8.11\\
+F03 & G025 & 20260821 & 306 & 64.24 & 65.69 & +1.44\\
+F03 & G003 & 2026 & 306 & 72.26 & 69.42 & -2.85\\
+F03 & G005 & 2026 & 306 & 71.94 & 72.58 & +0.63\\
+F03 & G014 & 2026 & 306 & 46.16 & 54.48 & +8.32\\
+F03 & G018 & 2026 & 306 & 67.35 & 70.95 & +3.60\\
+F03 & G020 & 2026 & 306 & 66.96 & 69.29 & +2.34\\
+F03 & G021 & 2026 & 918 & 66.04 & 69.61 & +3.58\\
+F03 & G025 & 2026 & 306 & 62.29 & 69.00 & +6.71\\
+F03 & G003 & 3407 & 306 & 64.90 & 64.73 & -0.17\\
+F03 & G005 & 3407 & 306 & 71.79 & 73.37 & +1.58\\
+F03 & G014 & 3407 & 306 & 54.49 & 58.96 & +4.47\\
+F03 & G018 & 3407 & 306 & 71.27 & 71.97 & +0.70\\
+F03 & G020 & 3407 & 306 & 72.84 & 68.45 & -4.40\\
+F03 & G021 & 3407 & 918 & 68.94 & 70.35 & +1.41\\
+F03 & G025 & 3407 & 306 & 60.69 & 69.90 & +9.21\\
+F04 & G001 & 20260821 & 612 & 68.92 & 54.62 & -14.30\\
+F04 & G006 & 20260821 & 306 & 69.56 & 66.82 & -2.74\\
+F04 & G008 & 20260821 & 306 & 80.51 & 71.44 & -9.07\\
+F04 & G011 & 20260821 & 306 & 60.62 & 56.41 & -4.21\\
+F04 & G013 & 20260821 & 306 & 79.84 & 67.85 & -11.98\\
+F04 & G016 & 20260821 & 324 & 56.70 & 51.26 & -5.44\\
+F04 & G027 & 20260821 & 306 & 61.56 & 58.77 & -2.79\\
+F04 & G001 & 2026 & 612 & 68.57 & 66.34 & -2.23\\
+F04 & G006 & 2026 & 306 & 70.81 & 73.69 & +2.88\\
+F04 & G008 & 2026 & 306 & 77.66 & 78.70 & +1.04\\
+F04 & G011 & 2026 & 306 & 61.08 & 62.45 & +1.37\\
+F04 & G013 & 2026 & 306 & 78.66 & 77.35 & -1.31\\
+F04 & G016 & 2026 & 324 & 56.87 & 54.52 & -2.35\\
+F04 & G027 & 2026 & 306 & 64.03 & 58.10 & -5.93\\
+F04 & G001 & 3407 & 612 & 70.37 & 65.71 & -4.66\\
+F04 & G006 & 3407 & 306 & 69.81 & 75.82 & +6.02\\
+F04 & G008 & 3407 & 306 & 78.90 & 79.23 & +0.33\\
+F04 & G011 & 3407 & 306 & 62.58 & 64.91 & +2.33\\
+F04 & G013 & 3407 & 306 & 79.49 & 78.53 & -0.96\\
+F04 & G016 & 3407 & 324 & 56.49 & 55.95 & -0.54\\
+F04 & G027 & 3407 & 306 & 62.90 & 59.99 & -2.91\\
+\bottomrule\end{longtable}\endgroup
+The analysis package contains \path{K4_CLASS_EFFECTS_SEED_LEVEL.csv}, \path{K4_CLASS_EFFECTS_FOLD_SUMMARY.csv}, \path{K4_GROUP_EFFECTS_SEED_LEVEL.csv}, \path{K4_GROUP_EFFECTS_FOLD_SUMMARY.csv} and \path{K4_FROZEN_CONFUSION_SUPPORT_COUNTS.csv}. The last table retains 990 class-level count records across global and group scopes. \path{K4_METRIC_IDENTITIES.csv} records all twelve Overall/Foreground/Macro identities; \path{K4_ERROR_LOCALIZATION_ASSET_IDENTITIES.csv} binds all 24 direct-arm records to checkpoint, reference, subset, config and Test-metrics hashes. \path{ERROR_LOCALIZATION_GATE.json} binds the complete read-source catalogue and reconstructed Test membership; original IDs remain unchanged. S13/S16 preserve the existing reference and three-method checkpoint identities. These local materials are retained for reproducibility; no public repository release or DOI is asserted.

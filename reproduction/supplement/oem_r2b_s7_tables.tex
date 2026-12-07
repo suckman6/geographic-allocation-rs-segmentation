@@ -1,0 +1,35 @@
+\subsection*{S7.3 Retrospective direct Feature comparator}
+The added Feature arm uses the frozen OEM Feature subsets, with three nested seeds in each of five realized folds. It was completed after prior OEM pilots and quota/CM outcomes were known; the 15 new Feature training runs all finished before the unified new Test evaluations. The direct contrast is Spatial quota minus Feature. Spatial quota uses uniform within-group filling, not LandCover.ai within-group feature k-center. This is a retrospective comparator completion, not a prospective or untouched external validation.
+\begin{landscape}\scriptsize
+\begin{longtable}{@{}l r r r r r r r@{}}
+\caption{OEM Feature-relative paired outcomes. Test mIoU values are percentages; effects are Spatial quota minus Feature in percentage points. All 15 fold--seed keys are retained.}\label{tab:s7c-oem-feature}\\
+\toprule Fold & Seed & Feature Overall (\%) & Quota Overall (\%) & $\Delta$ Overall (pp) & Feature Macro (\%) & Quota Macro (\%) & $\Delta$ Macro (pp)\\\midrule\endfirsthead
+\toprule Fold & Seed & Feature Overall (\%) & Quota Overall (\%) & $\Delta$ Overall (pp) & Feature Macro (\%) & Quota Macro (\%) & $\Delta$ Macro (pp)\\\midrule\endhead
+F01 & 20260821 & 53.90 & 50.51 & -3.39 & 43.64 & 42.71 & -0.94\\
+F01 & 2026 & 55.35 & 53.53 & -1.82 & 44.62 & 43.27 & -1.36\\
+F01 & 3407 & 54.37 & 50.01 & -4.35 & 44.01 & 39.22 & -4.79\\
+F02 & 20260821 & 50.48 & 54.56 & 4.08 & 41.30 & 45.18 & 3.88\\
+F02 & 2026 & 51.91 & 56.51 & 4.60 & 41.51 & 45.69 & 4.18\\
+F02 & 3407 & 51.69 & 52.78 & 1.08 & 41.89 & 44.91 & 3.03\\
+F03 & 20260821 & 48.41 & 54.71 & 6.29 & 41.49 & 47.18 & 5.69\\
+F03 & 2026 & 53.66 & 53.49 & -0.17 & 47.11 & 46.98 & -0.13\\
+F03 & 3407 & 53.06 & 50.99 & -2.06 & 45.93 & 44.22 & -1.71\\
+F04 & 20260821 & 52.75 & 52.19 & -0.56 & 40.88 & 41.62 & 0.75\\
+F04 & 2026 & 52.52 & 51.49 & -1.03 & 39.76 & 39.92 & 0.15\\
+F04 & 3407 & 51.74 & 49.35 & -2.39 & 39.35 & 41.62 & 2.28\\
+F05 & 20260821 & 52.09 & 50.44 & -1.65 & 43.16 & 43.15 & -0.01\\
+F05 & 2026 & 51.49 & 53.39 & 1.89 & 42.86 & 44.44 & 1.59\\
+F05 & 3407 & 50.18 & 50.29 & 0.12 & 41.76 & 43.55 & 1.79\\
+\bottomrule\end{longtable}
+\begin{longtable}{@{}l r r r r r r r@{}}
+\caption{OEM fold-level effect summaries from the frozen paired records. Mean and SD are across the three paired seeds; SD is descriptive, not a confidence interval. E1 is quota minus Feature (primary); E2 is quota minus historical CM-Feature (secondary).}\label{tab:s7d-oem-summary}\\
+\toprule Fold & E1 Overall mean & E1 Overall SD & E1 Macro mean & E1 Macro SD & E2 Overall mean & E2 Overall SD & E2 Macro mean / SD\\\midrule\endfirsthead
+\toprule Fold & E1 Overall mean & E1 Overall SD & E1 Macro mean & E1 Macro SD & E2 Overall mean & E2 Overall SD & E2 Macro mean / SD\\\midrule\endhead
+F01 & -3.19 & 1.28 & -2.36 & 2.11 & -0.81 & 2.69 & -2.02 / 2.30\\
+F02 & 3.25 & 1.90 & 3.70 & 0.60 & 2.02 & 2.36 & 2.62 / 0.67\\
+F03 & 1.35 & 4.38 & 1.28 & 3.90 & 0.96 & 1.59 & 0.97 / 1.50\\
+F04 & -1.33 & 0.95 & 1.06 & 1.10 & -0.97 & 0.76 & 0.69 / 2.44\\
+F05 & 0.12 & 1.77 & 1.12 & 0.99 & 1.95 & 2.44 & 1.66 / 2.02\\
+\bottomrule\end{longtable}\end{landscape}\normalsize
+\subsection*{S7.4 Fold-mean aggregation}
+The equal-fold mean of the five OEM fold means is +0.0420 pp Overall and +0.9595 pp Macro-geography for quota minus Feature; the sample SD across fold means is 2.4675 and 2.1600 pp, respectively. These are descriptive summaries of five realized folds. They are not tests of equivalence, and no additional resampling or inferential test was performed for this manuscript revision.

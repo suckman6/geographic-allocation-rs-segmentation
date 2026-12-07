@@ -1,0 +1,13 @@
+display_id,fold,seed,segformer_effect_pp,deeplab_effect_pp,x_source_csv,x_source_row,x_source_field,y_source_csv,y_source_row,y_source_field
+fig5/seed/fold_01/20260821,fold_01,20260821,3.897156310082517,-5.525006312857206,outputs/jprs_v2_candidate/K4_THREE_METHOD_SEED_LEVEL.csv,2,delta_cm,outputs/p15/p15_paired_effects_seed_level.csv,4,overall_gain * 100
+fig5/seed/fold_01/2026,fold_01,2026,2.6064971800199843,5.259171114958772,outputs/jprs_v2_candidate/K4_THREE_METHOD_SEED_LEVEL.csv,3,delta_cm,outputs/p15/p15_paired_effects_seed_level.csv,2,overall_gain * 100
+fig5/seed/fold_01/3407,fold_01,3407,4.277225902267623,-0.1319117030849637,outputs/jprs_v2_candidate/K4_THREE_METHOD_SEED_LEVEL.csv,4,delta_cm,outputs/p15/p15_paired_effects_seed_level.csv,3,overall_gain * 100
+fig5/seed/fold_02/20260821,fold_02,20260821,3.496399108227166,3.2223028573982737,outputs/jprs_v2_candidate/K4_THREE_METHOD_SEED_LEVEL.csv,5,delta_cm,outputs/p15/p15_paired_effects_seed_level.csv,7,overall_gain * 100
+fig5/seed/fold_02/2026,fold_02,2026,1.2813682381724423,2.134398731651066,outputs/jprs_v2_candidate/K4_THREE_METHOD_SEED_LEVEL.csv,6,delta_cm,outputs/p15/p15_paired_effects_seed_level.csv,5,overall_gain * 100
+fig5/seed/fold_02/3407,fold_02,3407,2.644936862715197,7.462273440245454,outputs/jprs_v2_candidate/K4_THREE_METHOD_SEED_LEVEL.csv,7,delta_cm,outputs/p15/p15_paired_effects_seed_level.csv,6,overall_gain * 100
+fig5/seed/fold_03/20260821,fold_03,20260821,-4.402290635503103,0.5940925993515589,outputs/jprs_v2_candidate/K4_THREE_METHOD_SEED_LEVEL.csv,8,delta_cm,outputs/p15/p15_paired_effects_seed_level.csv,10,overall_gain * 100
+fig5/seed/fold_03/2026,fold_03,2026,2.06792213448328,-4.997004628052726,outputs/jprs_v2_candidate/K4_THREE_METHOD_SEED_LEVEL.csv,9,delta_cm,outputs/p15/p15_paired_effects_seed_level.csv,8,overall_gain * 100
+fig5/seed/fold_03/3407,fold_03,3407,1.8309084759379313,-9.687316293829584,outputs/jprs_v2_candidate/K4_THREE_METHOD_SEED_LEVEL.csv,10,delta_cm,outputs/p15/p15_paired_effects_seed_level.csv,9,overall_gain * 100
+fig5/seed/fold_04/20260821,fold_04,20260821,-3.993253515156292,3.7259483004177363,outputs/jprs_v2_candidate/K4_THREE_METHOD_SEED_LEVEL.csv,11,delta_cm,outputs/p15/p15_paired_effects_seed_level.csv,13,overall_gain * 100
+fig5/seed/fold_04/2026,fold_04,2026,-0.9435708254592723,-0.3307706335012539,outputs/jprs_v2_candidate/K4_THREE_METHOD_SEED_LEVEL.csv,12,delta_cm,outputs/p15/p15_paired_effects_seed_level.csv,11,overall_gain * 100
+fig5/seed/fold_04/3407,fold_04,3407,0.22744574930653183,-1.1653877523142064,outputs/jprs_v2_candidate/K4_THREE_METHOD_SEED_LEVEL.csv,13,delta_cm,outputs/p15/p15_paired_effects_seed_level.csv,12,overall_gain * 100

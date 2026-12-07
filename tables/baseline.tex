@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textbf{Overall mIoU (\%)}}\\
+Method & 5\% & 10\% & 20\%\\
+\midrule
+Random & 69.34 $\pm$ 1.23 & 71.45 $\pm$ 0.45 & 73.29 $\pm$ 1.92\\
+SSR & 70.19 $\pm$ 2.24 & 71.61 $\pm$ 0.56 & 74.64 $\pm$ 1.32\\
+Feature & 69.41 $\pm$ 0.63 & 71.98 $\pm$ 0.83 & 77.39 $\pm$ 0.53\\
+CM-Feature & 67.26 $\pm$ 1.17 & 70.73 $\pm$ 0.88 & 77.30 $\pm$ 0.62\\
+GraNd-style & 64.38 $\pm$ 1.72 & 70.05 $\pm$ 0.31 & 75.10 $\pm$ 1.81\\
+SSR+Feature & 71.11 $\pm$ 0.92 & 74.81 $\pm$ 0.29 & 77.02 $\pm$ 2.23\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Macro-geography mIoU (\%)}}\\
+Method & 5\% & 10\% & 20\%\\
+\midrule
+Random & 61.18 $\pm$ 1.78 & 64.77 $\pm$ 0.58 & 66.66 $\pm$ 2.16\\
+SSR & 61.82 $\pm$ 2.86 & 63.95 $\pm$ 0.90 & 67.16 $\pm$ 2.11\\
+Feature & 60.22 $\pm$ 0.71 & 63.18 $\pm$ 1.29 & 69.30 $\pm$ 1.50\\
+CM-Feature & 60.83 $\pm$ 2.34 & 63.21 $\pm$ 0.72 & 69.36 $\pm$ 1.13\\
+GraNd-style & 57.65 $\pm$ 0.95 & 61.64 $\pm$ 0.59 & 66.35 $\pm$ 2.07\\
+SSR+Feature & 62.98 $\pm$ 2.11 & 66.33 $\pm$ 0.20 & 68.78 $\pm$ 3.14\\
+\bottomrule
+\end{tabular}
+\caption{LandCover.ai initial-split baseline context. Cells report mean $\pm$ sample SD across three seeds in percent. Previously frozen Random and SSR runs are reused where applicable.}
+\label{tab:baseline}
+\end{table}

@@ -1,0 +1,11 @@
+split,budget,metric,feature_mean,cm_mean,intervention_mean,primary_effect,matched_effect,source_artifact
+initial split,b005,Overall,0.694109092338,0.672616537833,0.711138041145,1.70289488074,3.85215033114,outputs/tables/p4b_canonical_results.csv
+initial split,b005,Macro-geography,0.602226026594,0.608338870027,0.62981853618,2.75925095861,2.14796661527,outputs/tables/p4b_canonical_results.csv
+initial split,b010,Overall,0.719756905561,0.707276174585,0.748143110741,2.83862051803,4.08669361563,outputs/tables/p4b_canonical_results.csv
+initial split,b010,Macro-geography,0.631824576972,0.632069583808,0.663280919505,3.14563425328,3.1211335697,outputs/tables/p4b_canonical_results.csv
+initial split,b020,Overall,0.773854852145,0.773021863965,0.770157804568,-0.369704757726,-0.286405939704,outputs/tables/p4b_canonical_results.csv
+initial split,b020,Macro-geography,0.693010519863,0.693554718161,0.687801333092,-0.52091867711,-0.575338506895,outputs/tables/p4b_canonical_results.csv
+second split,b005,Overall,0.803325617655,0.80615545758,0.807708255803,0.438263814741,0.155279822229,outputs/p10/p10_canonical_results.csv
+second split,b005,Macro-geography,0.749117935276,0.750674408388,0.754059391442,0.494145616657,0.338498305467,outputs/p10/p10_canonical_results.csv
+second split,b010,Overall,0.793222640365,0.806753218971,0.807866795998,1.46441556331,0.11135770276,outputs/p10/p10_canonical_results.csv
+second split,b010,Macro-geography,0.737084879987,0.751822825523,0.75289918193,1.58143019433,0.10763564072,outputs/p10/p10_canonical_results.csv

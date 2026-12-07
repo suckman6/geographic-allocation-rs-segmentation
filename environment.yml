@@ -1,0 +1,11 @@
+name: geographic-allocation-rs-segmentation
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - numpy==1.26.4
+      - matplotlib==3.9.2
+      - pytest==8.3.5
+      - PyYAML==6.0.3

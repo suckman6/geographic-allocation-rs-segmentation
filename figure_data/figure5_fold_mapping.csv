@@ -1,0 +1,5 @@
+display_id,fold,segformer_effect_pp,deeplab_effect_pp,seed_display_ids,aggregation
+fig5/mean/fold_01,fold_01,3.593626464123375,-0.1325823003277994,fig5/seed/fold_01/20260821;fig5/seed/fold_01/2026;fig5/seed/fold_01/3407,separate arithmetic means of the same three paired fold-seed observations
+fig5/mean/fold_02,fold_02,2.474234736371602,4.272991676431598,fig5/seed/fold_02/20260821;fig5/seed/fold_02/2026;fig5/seed/fold_02/3407,separate arithmetic means of the same three paired fold-seed observations
+fig5/mean/fold_03,fold_03,-0.1678200083606307,-4.696742774176917,fig5/seed/fold_03/20260821;fig5/seed/fold_03/2026;fig5/seed/fold_03/3407,separate arithmetic means of the same three paired fold-seed observations
+fig5/mean/fold_04,fold_04,-1.5697928637696774,0.7432633048674253,fig5/seed/fold_04/20260821;fig5/seed/fold_04/2026;fig5/seed/fold_04/3407,separate arithmetic means of the same three paired fold-seed observations

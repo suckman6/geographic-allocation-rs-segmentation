@@ -1,0 +1,16 @@
+condition,budget,method,population_cv,display_cv,seed_count
+initial,b005,Feature,0.622349005586,0.622,3
+initial,b005,CM-Feature,0.546206677220,0.546,3
+initial,b005,SSR+Feature,0.027028014189,0.027,3
+initial,b010,Feature,0.527796520885,0.528,3
+initial,b010,CM-Feature,0.476005202783,0.476,3
+initial,b010,SSR+Feature,0.014803853056,0.015,3
+initial,b020,Feature,0.436814715551,0.437,3
+initial,b020,CM-Feature,0.437107281413,0.437,3
+initial,b020,SSR+Feature,0.005233952442,0.005,3
+second,b005,Feature,0.634404432215,0.634,3
+second,b005,CM-Feature,0.786310955857,0.786,3
+second,b005,SSR+Feature,0.024826707019,0.025,3
+second,b010,Feature,0.651319122297,0.651,3
+second,b010,CM-Feature,0.728422760984,0.728,3
+second,b010,SSR+Feature,0.013938828410,0.014,3

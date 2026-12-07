@@ -1,0 +1,18 @@
+dataset,condition,budget,contrast,metric,expected_value,tolerance,source,note
+LandCover.ai,C01,0.05,Feature_to_SSR+Feature,allocation_CV,0.622_to_0.027,0.001,P4B canonical selection counts; 3 selection seeds; 21 operational C01 train groups; population SD,Publication rounding check
+LandCover.ai,C01,0.05,Feature_to_SSR+Feature,overall_effect_pp,1.70,0.10,P4B canonical test results; 3 paired seeds; mean effect in percentage points,Publication rounding check
+LandCover.ai,C01,0.10,Feature_to_SSR+Feature,allocation_CV,0.528_to_0.015,0.001,P4B canonical selection counts; 3 selection seeds; 21 operational C01 train groups; population SD,Publication rounding check
+LandCover.ai,C01,0.10,Feature_to_SSR+Feature,overall_effect_pp,2.84,0.10,P4B canonical test results; 3 paired seeds; mean effect in percentage points,Publication rounding check
+LandCover.ai,C01,0.20,Feature_to_SSR+Feature,allocation_CV,0.437_to_0.005,0.001,P4B canonical selection counts; 3 selection seeds; 21 operational C01 train groups; population SD,Publication rounding check
+LandCover.ai,C01,0.20,Feature_to_SSR+Feature,overall_effect_pp,-0.37,0.10,P4B canonical test results; 3 paired seeds; mean effect in percentage points,Publication rounding check
+LandCover.ai,C02,0.05,Feature_to_SSR+Feature,allocation_CV,0.634_to_0.025,0.001,P10 frozen selection summaries; 19 operational C02 train groups; population SD,Publication rounding check
+LandCover.ai,C02,0.05,Feature_to_SSR+Feature,overall_effect_pp,0.44,0.10,P10 canonical test results; 3 paired seeds; mean effect in percentage points,Publication rounding check
+LandCover.ai,C02,0.10,Feature_to_SSR+Feature,allocation_CV,0.651_to_0.014,0.001,P10 frozen selection summaries; 19 operational C02 train groups; population SD,Publication rounding check
+LandCover.ai,C02,0.10,Feature_to_SSR+Feature,overall_effect_pp,1.46,0.10,P10 canonical test results; 3 paired seeds; mean effect in percentage points,Publication rounding check
+LandCover.ai,K4,0.05,SSR+Feature_minus_Feature,overall_effect_range_pp,-4.20_to_+4.46,,k4_fold_statistics.csv,Publication rounding check
+LandCover.ai,K4,0.05,SSR+Feature_minus_Feature,overall_equal_fold_mean_pp,-0.31,,k4_fold_statistics.csv,Publication rounding check
+LandCover.ai,K4,0.05,Feature_to_SSR+Feature,allocation_CV_ranges,0.573–0.703 → 0.014–0.023,,k4_seed_level.csv,Publication rounding check
+OpenEarthMap,K5,0.05,Spatial_quota_minus_Feature,overall_effect_range_pp,-3.19_to_+3.25,,oem_equal_fold_summary.json,Publication rounding check
+OpenEarthMap,K5,0.05,Spatial_quota_minus_Feature,overall_equal_fold_mean_pp,+0.04,,oem_equal_fold_summary.json,Publication rounding check
+OpenEarthMap,K5,0.05,Spatial_quota_minus_Feature,macro_equal_fold_mean_pp,+0.96,,oem_equal_fold_summary.json,Publication rounding check
+OpenEarthMap,K5,0.05,Feature_to_Spatial_quota,allocation_CV_ranges,0.611–0.799 → 0.036–0.044,,figure_data/oem_fold_statistics.csv,Publication rounding check

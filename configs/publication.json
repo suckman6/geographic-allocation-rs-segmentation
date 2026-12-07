@@ -1,0 +1,33 @@
+{
+  "LandCover.ai": {
+    "systematic_folds": 4,
+    "budget_fraction": 0.05,
+    "primary_intervention": "geographic quota with within-group feature k-center",
+    "initial_budget_fractions": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "second_split_budget_fractions": [
+      0.05,
+      0.1
+    ]
+  },
+  "OpenEarthMap": {
+    "systematic_folds": 5,
+    "budget_fraction": 0.05,
+    "primary_intervention": "geographic quota with uniform within-group filling"
+  },
+  "seed_ids": [
+    20260821,
+    2026,
+    3407
+  ],
+  "allocation_cv_ddof": 0,
+  "include_zero_count_groups": true,
+  "bootstrap": {
+    "scope": "LandCover.ai four-fold comparisons",
+    "seed": 20260821,
+    "replicates": 10000
+  }
+}

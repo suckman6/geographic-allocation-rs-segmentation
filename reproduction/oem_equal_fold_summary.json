@@ -1,0 +1,38 @@
+{
+  "Delta_F_Overall_pp": {
+    "equal_fold_mean": 0.042004725050870086,
+    "between_fold_sample_SD": 2.46748995957947,
+    "min_fold_mean": -3.188884921073879,
+    "max_fold_mean": 3.253132384028997,
+    "positive_folds": 3,
+    "negative_folds": 2,
+    "exact_zero_folds": 0
+  },
+  "Delta_F_Macro_pp": {
+    "equal_fold_mean": 0.9595384688242837,
+    "between_fold_sample_SD": 2.1599718843242255,
+    "min_fold_mean": -2.361476385814067,
+    "max_fold_mean": 3.6967471272196297,
+    "positive_folds": 4,
+    "negative_folds": 1,
+    "exact_zero_folds": 0
+  },
+  "Delta_C_Overall_pp": {
+    "equal_fold_mean": 0.6316819144634322,
+    "between_fold_sample_SD": 1.4504664320466505,
+    "min_fold_mean": -0.9701908424652425,
+    "max_fold_mean": 2.024720993274609,
+    "positive_folds": 3,
+    "negative_folds": 2,
+    "exact_zero_folds": 0
+  },
+  "Delta_C_Macro_pp": {
+    "equal_fold_mean": 0.7839417090199012,
+    "between_fold_sample_SD": 1.7367602601158887,
+    "min_fold_mean": -2.0226370478819145,
+    "max_fold_mean": 2.6197560025476077,
+    "positive_folds": 4,
+    "negative_folds": 1,
+    "exact_zero_folds": 0
+  }
+}
